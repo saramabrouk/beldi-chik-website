@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>beldichik</title>
+    <style> 
+    .logo{
+        width: 100px;
+        height: 100px;
+    }
+    </style>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+</head>
+<body> 
+    
+    <!--navbar-->
+    <header>
+
+<img class="logo" src="photos/logo.jpeg" alt="logo" > 
+
+            <ul class="navbar">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">products</a></li>
+                <li><a href="#cart">cart</a></li>
+                <li><a href="#contact us">contact us</a></li>
+            </ul>
+          <!--for the icons--> 
+           <div class="header-icons">
+            <i class='bx bx-menu-alt-right' id="menu-icon"></i>
+            <i class='bx bx-search-alt-2' id="search-icon" ></i>
+            <i class='bx bxs-cart-alt' id="cart-icon"></i>
+            <i class='bx bx-user-circle' id="user-icon" ></i>
+        </div>
+           <!--for the search box-->
+           <div class="search-box"> 
+            <input type="text" name="search" id="search-box" placeholder=" Search here...">
+
+           </div>
+
+           <!--user box-->
+           <div class="user">
+            <br> 
+            <h2>login now </h2>
+            <input type="email" placeholder="your email ...">
+            <input type="password"  placeholder="password">
+            <input type="submit" value="login" class="login-btn" >
+            <p> forget your password <a href="#">Reset now</a></p>
+            <p>Don't have account <a href="#">create one</a></p>
+
+           </div>
+       
+ 
+</header>
+
+<section class="home" id="home">
+    
+    <div class="home-text">
+
+<h2>where you can find the moroccan<br> traditional clothes </h2>
+<button class="button">shop now</button>
+
+<a href="photos/the report.jpeg" target="_blank">here is the report</a>
+    </div>
+    
+        <img class="home-imag" src="photos/home-page-1.jpg" alt="home-img">
+
+    
+
+</section>
+
+<script> 
+    document.addEventListener("DOMContentLoaded",()=> {
+        const searchIcon = document.getElementById("search-icon");
+        const searchBox=document.querySelector(".search-box");
+        const userIcon= document.getElementById ("user-icon");
+        const userBox= document.querySelector(".user");
+    const menuIcon=document.getElementById("menu-icon");
+    const navbar=document.querySelector(".navbar");
+
+    menuIcon.addEventListener("click",()=>{
+        navbar.classList.toggle("active");
+    });
+    
+        searchIcon.addEventListener("click",()=> {
+            searchBox.classList.toggle("active");
+            userBox.classList.remove("active");
+        });
+    
+        userIcon.addEventListener("click",()=>{
+            userBox.classList.toggle("active");
+            searchBox.classList.remove("active");
+        });
+    
+        document.addEventListener("click",(event) =>{
+            if(!event.target.closest(".search-box")&&!event.target.closest("#search-icon")){
+                searchBox.classList.remove("active");
+            }
+            if(!event.target.closest(".user") && !event.target.closest("#user-icon")){
+                userBox.classList.remove("active");
+            }
+        });
+    });
+    </script>
+    
+</body>
+</html>

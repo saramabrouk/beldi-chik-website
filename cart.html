@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>online-shopping-form</title>
+    <style> 
+        .logo{
+            width: 100px;
+            height: 100px;
+        }
+        </style>
+        <link rel="stylesheet" href="style.css"> 
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+</head>
+<body>
+     <!--navbar-->
+     <header>
+
+        <img class="logo" src="photos/logo.jpeg" alt="logo" > 
+        
+                    <ul class="navbar">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">products</a></li>
+                        <li><a href="#cart">cart</a></li>
+                        <li><a href="#contact us">contact us</a></li>
+                    </ul>
+                  <!--for the icons--> 
+                   <div class="header-icons">
+                    <i class='bx bx-menu-alt-right' id="menu-icon"></i>
+                    <i class='bx bx-search-alt-2' id="search-icon" ></i>
+                    <i class='bx bxs-cart-alt' id="cart-icon"></i>
+                    <i class='bx bx-user-circle' id="user-icon" ></i>
+                   </div>
+               
+         
+        </header>
+        <section id="shopping-page" class="shopping">
+            
+            <h2 class="header-2"> 
+           <i> selected products</i>
+               </h2>
+        </section>
+
+        <section id="container"  class="container">
+            <div class="conta"> 
+            <table width="100%">
+                <thead>
+                    <tr>
+                        <th>Items</th>
+                        <th>size property</th>
+                        <th>number of items</th>
+                        <th>the cost</th>
+                    </tr>
+                </thead>
+                <tbody id="items-table"> 
+ <!--firte item-->
+                    <tr>
+                        
+                        <td><input type="checkbox" class="shop-checkbox" data-item="1" >
+                            <img src="photos/item-1.jpeg" class="item-image" alt="item-1"> first item </td>
+
+                        <td>
+                            <label> <input type="radio" name="size-1" value="400">the small size-400$</label><br>
+                            <label> <input type="radio" name="size-1" value="500"> the medium-500$</label><br>
+                            <label> <input type="radio" name="size-1" value="650"> the big_size_650$</label>
+                        </td>
+                        <td>
+                            <select class="number-of-items" data-item="1">
+
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                          
+                        </td>
+                        <td> <input type="text" class="cost" id="cost-1" value="0" readonly> </td>
+                    </tr>
+<!--second-item-->
+                    <tr>
+                        
+                        <td><input type="checkbox" class="shop-checkbox" data-item="2" >
+                            <img src="photos/item-2.jpeg" class="item-image" alt="item-2"> second item </td>
+
+                        <td>
+                            <label> <input type="radio" name="size-2" value="250">the small size-250$</label><br>
+                            <label> <input type="radio" name="size-2" value="350"> the medium-350$</label><br>
+                            <label> <input type="radio" name="size-2" value="450"> the big_size_450$</label>
+                        </td>
+                        <td>
+                            <select class="number-of-items" data-item="2">
+
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                          
+                        </td>
+                        <td> <input type="text" class="cost" id="cost-2" value="0" readonly> </td>
+                    </tr>
+<!--third item-->
+                    <tr>
+                        
+                        <td><input type="checkbox" class="shop-checkbox" data-item="3" >
+                            <img src="photos/item-3.jpeg" class="item-image" alt="item-1"> third item </td>
+
+                        <td>
+                            <label> <input type="radio" name="size-3" value="150">the small size-150$</label><br>
+                            <label> <input type="radio" name="size-3" value="190"> the medium-190$</label><br>
+                            <label> <input type="radio" name="size-3" value="220"> the big_size_220$</label>
+                        </td>
+                        <td>
+                            <select class="number-of-items" data-item="3">
+
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                          
+                        </td>
+                        <td> <input type="text" class="cost" id="cost-3" value="0" readonly> </td>
+                    </tr>
+
+<!--fourth item-->
+<tr>
+                        
+    <td><input type="checkbox" class="shop-checkbox" data-item="4" >
+        <img src="photos/item-4.jpeg" class="item-image" alt="item-4"> fourth item </td>
+
+    <td>
+        <label> <input type="radio" name="size-4" value="200">the small size-200$</label><br>
+        <label> <input type="radio" name="size-4" value="250"> the medium-250$</label><br>
+        <label> <input type="radio" name="size-4" value="290"> the big_size_290$</label>
+    </td>
+    <td>
+        <select class="number-of-items" data-item="4">
+
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+      
+    </td>
+    <td> <input type="text" class="cost" id="cost-4" value="0" readonly> </td>
+</tr>
+                </tbody>
+                </table>
+                <div> 
+                <button onclick="calculateTotal()">the total</button>
+                <span id="total-cost"> total cost: 0$</span>
+            </div>
+        </div>
+            </section>
+
+        <script> 
+            function calculateCost( item ){
+                const propertyElement = document.querySelector(`input[name="size-${item}"]:checked`);
+                const propertyValue=propertyElement ? parseFloat(propertyElement.value):0;
+
+                const quantityElement = document.querySelector(`select[data-item="${item}"]`);
+                 const quantityValue = quantityElement ? parseInt(quantityElement.value):0;
+
+                const cost = propertyValue * quantityValue ;
+
+                const costField = document.getElementById(`cost-${item}`);
+                costField.value =cost.toFixed(2);
+
+                return cost;
+            }
+
+
+
+            function calculateTotal(){
+                let totalCost=0;
+
+                const checkboxes =document.querySelectorAll('.shop-checkbox');
+                
+
+                checkboxes.forEach((checkbox) =>{
+                   
+                        const item = checkbox.getAttribute('data-item');
+                        totalCost += calculateCost(item);
+                    
+                });
+            
+
+
+           
+
+                if(totalCost<200){
+                        totalCost += totalCost*0.15;}
+                        //apply the tax
+                else
+                {
+                        totalCost -=  totalCost * 0.15;}
+                        //apply the discout
+
+                        document.getElementById('total-cost').textContent=`total cost : $${ totalCost.toFixed(2)}`;
+
+                        if (confirm(`the total cost is $${totalCost.toFixed(2)}. do you accept it ?`))  {
+                        alert('thank you for your purchase! hoping to see you again');
+                                                                                                        }
+                        else{
+                        alert('you have withdrawn the application.');
+                            }
+                                        
+            }
+            
+
+        </script>
+    
+</body>
+</html>
